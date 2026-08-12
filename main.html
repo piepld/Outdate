@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title> အကို 👀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap">
+    <style>
+        :root{
+            --cream: #FFF6E9;
+    --paper:#FFFDF8;
+    --ink:#16302B;
+    --marigold:#F5A524;
+    --coral:#E8546B;
+    --jade:#2F7A5F;
+    --gold:#C9992C;
+        }
+        *{box-sizing: border-box;}
+        html,body{margin: 0; padding: 0;}
+        body{
+            min-height: 100vh;
+            background: 
+            radial-gradient(circle at 15% 20%, rgba(245,165,36,0.10), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(47,122,95,0.10), transparent 45%),
+      var(--cream);
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+        }
+        .mm{font-family: 'Noto Sans Myanmar', sans-serif;}
+
+        .stage{
+            min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    padding-top:calc(32px + env(safe-area-inset-top));
+    padding-bottom:calc(32px + env(safe-area-inset-bottom));
+    position:relative;
+        }
+        .ornament{ position:fixed; opacity:0.35; pointer-events:none; z-index:0; }
+  .ornament-tl{ top:-30px; left:-30px; width:180px; }
+  .ornament-br{ bottom:-30px; right:-30px; width:180px; transform:rotate(180deg); }
+  @media (max-width:600px){ .ornament{ width:110px; } }
+ 
+  .card{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    padding:48px 36px 40px;
+    text-align:center;
+    box-shadow:0 24px 60px -20px rgba(22,48,43,0.25);
+    border:2px solid rgba(201,153,44,0.35);
+  }
+ 
+  .eyebrow{
+    font-family:'Noto Sans Myanmar', sans-serif;
+    font-size:14px;
+    letter-spacing:0.02em;
+    color:var(--jade);
+    font-weight:500;
+    margin:0 0 18px;
+    text-transform:none;
+  }
+ 
+  .headline{
+    margin:0 0 8px;
+    line-height:1.25;
+  }
+  .headline .mm{
+    display:block;
+    font-size:clamp(26px,6vw,34px);
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .headline .en{
+    display:block;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(20px,4.5vw,26px);
+    color:var(--coral);
+  }
+ 
+  .sub{
+    font-size:16px;
+    color:#4b5f5a;
+    margin:14px 0 32px;
+  }
+ 
+  .buttons{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+    min-height:64px;
+  }
+ 
+  .btn{
+    font-family:'Baloo 2', sans-serif;
+    font-size:18px;
+    font-weight:700;
+    border:none;
+    border-radius:999px;
+    padding:16px 30px;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:active{ transform:scale(0.96); }
+ 
+  .btn-yes{
+    background:linear-gradient(135deg, var(--jade), #3f9c78);
+    color:white;
+    box-shadow:0 10px 24px -8px rgba(47,122,95,0.55);
+  }
+  .btn-yes:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(47,122,95,0.6); }
+ 
+  .btn-no{
+    background:var(--cream);
+    color:var(--coral);
+    border:2px solid var(--coral);
+    position:relative;
+    z-index:5;
+    transition:left 0.35s cubic-bezier(.2,.9,.3,1.3), top 0.35s cubic-bezier(.2,.9,.3,1.3), transform 0.15s ease, font-size 0.2s ease, padding 0.2s ease;
+    will-change:left, top;
+  }
+  .btn-no.roaming{ position:fixed; }
+ 
+  .caption{
+    margin-top:22px;
+    min-height:22px;
+    font-family:'Noto Sans Myanmar', sans-serif;
+    font-size:14.5px;
+    color:var(--marigold);
+    font-weight:500;
+  }
+ 
+  .hidden{ display:none; }
+ 
+  .details{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin:26px 0 30px;
+  }
+  .detail{
+    background:var(--cream);
+    border:1.5px dashed var(--gold);
+    border-radius:16px;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+  }
+  .detail .label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--jade);
+  }
+  .detail .value{
+    font-weight:600;
+    font-size:16px;
+    color:var(--ink);
+    text-align:right;
+  }
+ 
+  .signoff{
+    font-family:'Noto Sans Myanmar', sans-serif;
+    font-size:16px;
+    color:#4b5f5a;
+    line-height:1.6;
+    margin-top:20px;
+  }
+ 
+  .confetti{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    pointer-events:none;
+    z-index:10;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(105vh) rotate(360deg); opacity:0.9; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .btn-no{ transition:left 0.05s linear, top 0.05s linear; }
+    .confetti{ animation-duration:0.01s !important; }
+  }
+ 
+  @media (max-width:480px){
+    .card{
+      padding:34px 22px 30px;
+      border-radius:22px;
+    }
+    .eyebrow{ font-size:13px; margin-bottom:14px; }
+    .headline .mm{ font-size:22px; }
+    .headline .en{ font-size:18px; }
+    .sub{ font-size:15px; margin:12px 0 24px; }
+    .details{ margin:20px 0 24px; }
+    .detail{ padding:12px 14px; flex-direction:column; align-items:flex-start; gap:4px; }
+    .detail .value{ text-align:left; font-size:15px; }
+    .buttons{ gap:12px; }
+    .btn{ font-size:16px; padding:14px 22px; }
+    .caption{ font-size:13.5px; }
+  }
+    </style>
+</head>
+<body>
+    <svg class="ornament ornament-tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 C 60 10, 90 40, 80 90 C 70 140, 30 150, 10 130" stroke="#C9992C" stroke-width="3" />
+        <circle cx="80" cy="90" r="6" fill="#F5A524" />
+        <path d="M20 20 C 55 30, 65 55, 55 80" stroke="#2F7A5F" stroke-width="2" opacity="0.7" />
+    </svg>
+    <svg class="ornament ornament-br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 C 60 10, 90 40, 80 90 C 70 140, 30 150, 10 130" stroke="#C9992C" stroke-width="3" />
+        <circle cx="80" cy="90" r="6" fill="#F5A524" />
+        <path d="M20 20 C 55 30, 65 55, 55 80" stroke="#2F7A5F" stroke-width="2" opacity="0.7" />
+    </svg>
+
+    <div class="stage">
+        <main class="card" id="askCard">
+            <p class="eyebrow mm">For အကို - From ညီမ 💌</p>
+            <h1 class="headline">
+                <span class="mm">အကို့ကိုမေးဖို့ရှိတယ်...</span>
+                <span class="en">I have a question for ya</span>
+            </h1>
+            <p class="sub mm">Will you go for a movie with me?🥺</p>
+            <div class="details">
+                <div class="detail"><span class="label">Date</span><span class="value">Saturday, August 15th - Evening</span></div>
+                <div class="detail"><span class="label">Location</span><span class="value">Somewhere in Fort Wayne</span></div>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes" id="yesBtn">Yes!!🫣🥰</button>
+                <button class="btn btn-no" id="noBtn">Nope!!🥹😭</button>
+            </div>
+
+            <p class="caption mm" id="caption">&nbsp;</p>
+            <p class="signoff hidden" id="signoff"> Can't wait to see you there! 🫣 <br> - From yours ညီမ 🤣🫠</p>
+        </main>
+    </div>
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const caption = document.getElementById('caption');
+    const signoff = document.getElementById('signoff');
+
+    const captions = [
+        "nice try😆", 
+        "haha ဖမ်းလို့မရဘူး😏", 
+        "ကြိုးစားနေဆဲလား? ချစ်ဖို့ကောင်းတယ်🥹 ",
+        "No ဆိုတာမဖြစ်နိုင်ဘူးလေ😎",
+        "ခလုတ်ကထွက်ပြေးနေတာ ရင်ခုန်နေတာမဟုတ်ဘူးနော်😅",
+    ];
+    let lastCaption = -1; 
+    let dodgeCount = 0;
+    let lastLeft = null, lastTop = null;
+    const noLabels = ["No လို့မရဘူး", "No??တကယ်လား", "Try more baby", "Only YES is allowed"];
+    function setCaption() {
+        let i;
+        do { i = Math.floor(Math.random() * captions.length); } while (i === lastCaption);
+        lastCaption = i;
+        caption.textContent = captions[i];
+    }
+
+        // Relocate the "No" button to a random position within the viewport, avoiding the pointer and previous position.
+    function relocateNoButton(clientX, clientY) {
+        dodgeCount++;
+        noBtn.classList.add('roaming');
+        noBtn.textContent = noLabels[Math.min(dodgeCount - 1, noLabels.length - 1)];
+
+        const vv = window.visualViewport;
+        const viewW = vv ? vv.width : window.innerWidth;
+        const viewH = vv ? vv.height : window.innerHeight;
+        const offsetX = vv ? vv.offsetLeft : 0;
+        const offsetY = vv ? vv.offsetTop : 0;
+
+        const btnRect = noBtn.getBoundingClientRect();
+        const w = btnRect.width || 140;
+        const h = btnRect.height || 56;
+        const margin = 18;
+        const maxLeft = viewW - w - margin;
+        const maxTop = viewH - h - margin;
+
+        let left, top, tries = 0;
+        do {
+            left = offsetX + margin + Math.random() * Math.max(1, maxLeft - margin);
+            top = offsetY + margin + Math.random() * Math.max(1, maxTop - margin);
+            tries++;
+        } while (
+            tries < 12 && (
+                (clientX != null && Math.hypot((left + w / 2) - clientX, (top + h / 2) - clientY) < 160) ||
+                (lastLeft != null && Math.hypot(left - lastLeft, top - lastTop) < 140)
+            )
+        );
+
+        lastLeft = left;
+        lastTop = top;
+        noBtn.style.left = left + 'px';
+        noBtn.style.top = top + 'px';
+        setCaption();
+    }
+
+    // Desktop: flee when pointer gets close
+    document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = noBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+        if (dist < 110) relocateNoButton(e.clientX, e.clientY);
+    });
+
+    noBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        relocateNoButton(e.clientX, e.clientY);
+    });
+
+    // Fallback for browsers/situations where pointerdown doesn't fire
+    // (e.g. keyboard activation via Enter/Space triggers 'click' directly).
+    // e.g. keyboard users can still click the button, but it will relocate instead of submitting the form.
+
+    noBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        relocateNoButton(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('resize', () => {
+        if (noBtn.classList.contains('roaming')) relocateNoButton(null, null);
+    });
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+            if (noBtn.classList.contains('roaming')) relocateNoButton(null, null);
+        });
+    }
+    //fucntion burstConfetti() is use for when you have done submitting and the confetti will burst on the screen you can choose the emojis yourself
+
+    function burstConfetti() {
+        const emojis = ['🤍', '🎉', '🫶🏻', '✨', '💐'];
+        for (let i = 0; i < 28; i++) {
+            const el = document.createElement('div');
+            el.className = 'confetti';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+            el.style.fontSize = (16 + Math.random() * 14) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4200);
+        }
+    }
+    
+    //yesbtn click event listener to show the success message and confetti
+
+    yesBtn.addEventListener('click', () => {
+        caption.textContent = "You said YESSS!🎉";
+        signoff.classList.remove('hidden');
+        yesBtn.disabled = true;
+        noBtn.style.display = 'none';
+        burstConfetti();
+    });
+</script>
+
+</body>
+</html>
